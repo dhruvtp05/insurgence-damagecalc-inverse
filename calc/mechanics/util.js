@@ -113,26 +113,46 @@ function pokeRound(num) {
     return num % 1 > 0.5 ? Math.ceil(num) : Math.floor(num);
 }
 exports.pokeRound = pokeRound;
-function getMoveEffectiveness(gen, move, type, isGhostRevealed, isGravity) {
+function getMoveEffectiveness(gen, move, type, isGhostRevealed, isGravity, isInverse) {
+    var effectiveness;
     if (isGhostRevealed && type === 'Ghost' && ['Normal', 'Fighting'].indexOf(move.type) !== -1) {
-        return 1;
+        effectiveness = 1;
     }
     else if (isGravity && type === 'Flying' && move.type === 'Ground') {
-        return 1;
+        effectiveness = 1;
     }
     else if (move.name === 'Freeze-Dry' && type === 'Water') {
-        return 2;
+        effectiveness = 2;
     }
     else if (move.name === 'Corrode' && type === 'Steel') {
-        return 2;
+        effectiveness = 2;
     }
     else if (move.name === 'Flying Press') {
-        return (gen.types.get('fighting').effectiveness[type] *
+        effectiveness = (gen.types.get('fighting').effectiveness[type] *
             gen.types.get('flying').effectiveness[type]);
     }
     else {
-        return gen.types.get(util_1.toID(move.type)).effectiveness[type];
+        effectiveness = gen.types.get(util_1.toID(move.type)).effectiveness[type];
     }
+    // Apply Inverse Battle type effectiveness inversion
+    if (isInverse && effectiveness !== 1) {
+        if (effectiveness === 2) {
+            effectiveness = 0.5;
+        }
+        else if (effectiveness === 0.5) {
+            effectiveness = 2;
+        }
+        else if (effectiveness === 4) {
+            effectiveness = 0.25;
+        }
+        else if (effectiveness === 0.25) {
+            effectiveness = 4;
+        }
+        else if (effectiveness === 0) {
+            effectiveness = 2;
+        }
+    }
+    return effectiveness;
 }
 exports.getMoveEffectiveness = getMoveEffectiveness;
 function checkAirLock(pokemon, field) {

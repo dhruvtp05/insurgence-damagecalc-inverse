@@ -8,6 +8,7 @@ var Field = (function () {
         this.weather = field.weather;
         this.isGravity = !!field.isGravity;
         this.isSleet = !!field.isSleet;
+        this.isInverse = !!field.isInverse;
         this.attackerSide = new Side(field.attackerSide || {});
         this.defenderSide = new Side(field.defenderSide || {});
     }
@@ -30,6 +31,7 @@ var Field = (function () {
             terrain: this.terrain,
             isGravity: this.isGravity,
             isSleet: this.isSleet,
+            isInverse: this.isInverse,
             attackerSide: this.attackerSide,
             defenderSide: this.defenderSide
         });

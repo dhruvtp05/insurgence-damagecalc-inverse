@@ -6,6 +6,7 @@ export declare class Field {
     weather?: Weather;
     terrain?: Terrain;
     isGravity: boolean;
+    isInverse: boolean;
     attackerSide: Side;
     defenderSide: Side;
     constructor(field?: {
@@ -13,6 +14,7 @@ export declare class Field {
         weather?: Weather;
         terrain?: Terrain;
         isGravity?: boolean;
+        isInverse?: boolean;
         attackerSide?: Partial<Side>;
         defenderSide?: Partial<Side>;
     });

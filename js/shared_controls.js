@@ -764,6 +764,7 @@ function createField() {
 	var gameType = $("input:radio[name='format']:checked").val();
 	var isGravity = $("#gravity").prop("checked");
 	var isSleet = $("#sleet").prop("checked");
+	var isInverse = $("#inverse").prop("checked");
 	var isSR = [$("#srL").prop("checked"), $("#srR").prop("checked")];
 	var weather;
 	var spikes;
@@ -798,7 +799,7 @@ function createField() {
 		});
 	};
 	return new calc.Field({
-		gameType: gameType, weather: weather, terrain: terrain, isGravity: isGravity, isSleet: isSleet,
+		gameType: gameType, weather: weather, terrain: terrain, isGravity: isGravity, isSleet: isSleet, isInverse: isInverse,
 		attackerSide: createSide(0), defenderSide: createSide(1)
 	});
 }

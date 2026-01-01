@@ -128,9 +128,9 @@ function calculateBWXY(gen, attacker, defender, move, field) {
         description.attackerAbility = attacker.ability;
     }
     var isGhostRevealed = attacker.hasAbility('Scrappy') || field.defenderSide.isForesight;
-    var typeEffect1 = util_2.getMoveEffectiveness(gen, move, defender.type1, isGhostRevealed, field.isGravity);
+    var typeEffect1 = util_2.getMoveEffectiveness(gen, move, defender.type1, isGhostRevealed, field.isGravity, field.isInverse);
     var typeEffect2 = defender.type2
-        ? util_2.getMoveEffectiveness(gen, move, defender.type2, isGhostRevealed, field.isGravity)
+        ? util_2.getMoveEffectiveness(gen, move, defender.type2, isGhostRevealed, field.isGravity, field.isInverse)
         : 1;
     var typeEffectiveness = typeEffect1 * typeEffect2;
     var resistedKnockOffDamage = !defender.item ||
@@ -149,7 +149,7 @@ function calculateBWXY(gen, attacker, defender, move, field) {
         description.attackerAbility = attacker.ability
     }
     else if (defender.ability === 'Ethereal Shroud') {
-        var ghostTypeEffectiveness = util_2.getMoveEffectiveness(gen, move, 'Ghost', isGhostRevealed, field.isGravity);
+        var ghostTypeEffectiveness = util_2.getMoveEffectiveness(gen, move, 'Ghost', isGhostRevealed, field.isGravity, field.isInverse);
         if (ghostTypeEffectiveness < 1) {
             typeEffectiveness *= ghostTypeEffectiveness;
         }
@@ -159,7 +159,7 @@ function calculateBWXY(gen, attacker, defender, move, field) {
         typeEffectiveness = 1;
         var types = ['Normal', 'Grass', 'Fire', 'Water', 'Electric', 'Ice', 'Flying', 'Bug', 'Poison', 'Ground', 'Rock', 'Fighting', 'Psychic', 'Ghost', 'Dragon', 'Dark', 'Steel', 'Fairy'];
         for (var i = 0; i < 18; i++) {
-        	typeEffectiveness *= util_2.getMoveEffectiveness(gen, move, types[i], attacker.ability === 'Scrappy' || field.defenderSide.isForesight, field.isGravity);
+        	typeEffectiveness *= util_2.getMoveEffectiveness(gen, move, types[i], attacker.ability === 'Scrappy' || field.defenderSide.isForesight, field.isGravity, field.isInverse);
         }
         description.defenderAbility = defender.ability
     }

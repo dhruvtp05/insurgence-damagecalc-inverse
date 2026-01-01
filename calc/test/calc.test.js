@@ -357,5 +357,33 @@ describe('calc', function () {
             expect(result.damage).toBeRange(1054, 1240);
         });
     });
+    describe('inverse field', function () {
+        test('inverts super effective to not very effective', function () {
+            // Electric move vs Water type is normally super effective (2x)
+            // In inverse battle, it should be not very effective (0.5x)
+            var pikachu = new index_1.Pokemon(7, 'Pikachu');
+            var blastoise = new index_1.Pokemon(7, 'Blastoise');
+            var thunderbolt = new index_1.Move(7, 'Thunderbolt');
+            var normalField = new index_1.Field({ gameType: 'Singles', isInverse: false });
+            var inverseField = new index_1.Field({ gameType: 'Singles', isInverse: true });
+            var normalResult = index_1.calculate(7, pikachu, blastoise, thunderbolt, normalField);
+            var inverseResult = index_1.calculate(7, pikachu, blastoise, thunderbolt, inverseField);
+            // Inverse damage should be lower than normal (0.5x instead of 2x = 4x reduction)
+            expect(inverseResult.damage[0]).toBeLessThan(normalResult.damage[0]);
+        });
+        test('inverts not very effective to super effective', function () {
+            // Normal move vs Rock type is normally not very effective (0.5x)
+            // In inverse battle, it should be super effective (2x)
+            var ditto = new index_1.Pokemon(7, 'Ditto');
+            var golem = new index_1.Pokemon(7, 'Golem');
+            var tackle = new index_1.Move(7, 'Tackle');
+            var normalField = new index_1.Field({ gameType: 'Singles', isInverse: false });
+            var inverseField = new index_1.Field({ gameType: 'Singles', isInverse: true });
+            var normalResult = index_1.calculate(7, ditto, golem, tackle, normalField);
+            var inverseResult = index_1.calculate(7, ditto, golem, tackle, inverseField);
+            // Inverse damage should be higher than normal (2x instead of 0.5x = 4x increase)
+            expect(inverseResult.damage[0]).toBeGreaterThan(normalResult.damage[0]);
+        });
+    });
 });
 //# sourceMappingURL=calc.test.js.map

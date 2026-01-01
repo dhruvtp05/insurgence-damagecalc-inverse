@@ -180,9 +180,9 @@ function calculateModern(gen, attacker, defender, move, field) {
         move.hasPriority = true;
         description.attackerAbility = attacker.ability;
     }
-    var typeEffect1 = util_1.getMoveEffectiveness(gen, move, defender.type1, attacker.ability === 'Scrappy' || field.defenderSide.isForesight, field.isGravity);
+    var typeEffect1 = util_1.getMoveEffectiveness(gen, move, defender.type1, attacker.ability === 'Scrappy' || field.defenderSide.isForesight, field.isGravity, field.isInverse);
     var typeEffect2 = defender.type2
-        ? util_1.getMoveEffectiveness(gen, move, defender.type2, attacker.hasAbility('Scrappy') || field.defenderSide.isForesight, field.isGravity)
+        ? util_1.getMoveEffectiveness(gen, move, defender.type2, attacker.hasAbility('Scrappy') || field.defenderSide.isForesight, field.isGravity, field.isInverse)
         : 1;
     var typeEffectiveness = typeEffect1 * typeEffect2;
     var resistedKnockOffDamage = !defender.item ||

@@ -31,9 +31,9 @@ function calculateGSC(gen, attacker, defender, move, field) {
         damage.push(0);
         return result;
     }
-    var typeEffect1 = util_2.getMoveEffectiveness(gen, move, defender.type1, field.defenderSide.isForesight);
+    var typeEffect1 = util_2.getMoveEffectiveness(gen, move, defender.type1, field.defenderSide.isForesight, false, field.isInverse);
     var typeEffect2 = defender.type2
-        ? util_2.getMoveEffectiveness(gen, move, defender.type2, field.defenderSide.isForesight)
+        ? util_2.getMoveEffectiveness(gen, move, defender.type2, field.defenderSide.isForesight, false, field.isInverse)
         : 1;
     var typeEffectiveness = typeEffect1 * typeEffect2;
     if (typeEffectiveness === 0) {
